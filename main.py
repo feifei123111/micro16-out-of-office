@@ -49,12 +49,16 @@ ENTRY = (
 # off into explanation.
 
 
+def target_path() -> str:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    return os.path.join(out_dir, "entry.txt")
+
+
 def main() -> None:
     assert len(ENTRY) <= 160, f"entry too long: {len(ENTRY)} chars"
     assert ENTRY.count("\n") == 0, "entry must be a single line"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
+    path = target_path()
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
     print(f"wrote {path} ({len(ENTRY)} chars)")
